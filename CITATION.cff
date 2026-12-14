@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this research software and the accompanying study when using these results."
+title: "Accuracy–earliness trade-offs in early time series classification of Indonesian stocks"
+type: software
+authors:
+  - family-names: Sinay
+    given-names: Lexy Janzen
+  - family-names: Effendie
+    given-names: Adhitya Ronnie
+  - name: Gunardi
+keywords:
+  - early time series classification
+  - CALIMERA
+  - probability calibration
+  - Indonesian equities

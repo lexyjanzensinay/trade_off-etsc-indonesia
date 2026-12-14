@@ -1,0 +1,13 @@
+stage,alpha,accuracy,uf,cost,tn,fp,fn,tp
+exploratory_sweep,0.0026,0.5340,0.5968,0.4675,,,,
+exploratory_sweep,0.1274,0.5340,0.1051,0.4794,,,,
+exploratory_sweep,0.0070,0.5155,0.7263,0.4896,,,,
+exploratory_sweep,0.0043,0.5052,0.7463,0.4981,,,,
+exploratory_sweep,0.0016,0.4990,0.7138,0.5022,,,,
+exploratory_sweep,0.0483,0.5093,0.2744,0.5040,,,,
+exploratory_sweep,0.2069,0.5155,0.1052,0.5063,,,,
+exploratory_sweep,0.0113,0.5010,0.6863,0.5067,,,,
+exploratory_sweep,0.3360,0.5031,0.0531,0.5147,,,,
+exploratory_sweep,0.0785,0.5010,0.2028,0.5149,,,,
+exploratory_refit,0.0026,0.4845,0.6515,0.5172,197,36,214,38
+exploratory_refit,0.1274,0.5381,0.1319,0.4787,49,184,40,212

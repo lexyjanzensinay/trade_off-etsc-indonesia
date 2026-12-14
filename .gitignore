@@ -1,0 +1,17 @@
+data/
+runs/
+__pycache__/
+.venv/
+*.log
+*.json
+*.pyc
+.ipynb_checkpoints/
+.env*
+.DS_Store
+*.pdf
+*.tex
+*.bib
+*.cls
+*.sty
+*.bst
+*.zip
