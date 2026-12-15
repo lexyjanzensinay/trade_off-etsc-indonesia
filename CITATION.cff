@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this research software and the accompanying study when using these results."
 title: "Accuracy–earliness trade-offs in early time series classification of Indonesian stocks"
 type: software
+repository-code: "https://github.com/lexyjanzensinay/trade_off-etsc-indonesia"
 authors:
   - family-names: Sinay
     given-names: Lexy Janzen
@@ -13,3 +14,13 @@ keywords:
   - CALIMERA
   - probability calibration
   - Indonesian equities
+references:
+  - type: unpublished
+    title: "Accuracy–Earliness Trade-Offs in Calibrated Early Time Series Classifier"
+    authors:
+      - family-names: Sinay
+        given-names: Lexy Janzen
+      - family-names: Effendie
+        given-names: Adhitya Ronnie
+      - name: Gunardi
+    notes: "Revised manuscript 1571258411, International Journal of Computing and Digital Systems."
