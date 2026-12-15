@@ -2,7 +2,7 @@
 
 ## Historical TLKM audit
 
-Run python original_TLKM/audit.py to check the original ranking and both confusion matrices against the stored outputs in Tables I to III. The original sweep reused the evaluation segment. The audit reproduces its reported classification statistics from archived predictions. File numbers 7 and 6 are matched to penalties by confusion matrix. Stop times are absent from the prediction exports, so historical delay costs cannot be recovered from those exports. The stage names exploratory_sweep and exploratory_refit identify reuse of the same 485 episodes. The archived file names alone do not identify alpha. The original training run was unseeded.
+Run python original_TLKM/audit.py to check the original ranking and both confusion matrices against the stored outputs in Tables I to III. The original sweep reused the evaluation segment. The audit reproduces its reported classification statistics from archived predictions. File numbers 7 and 6 are matched to penalties by confusion matrix. Both refit archives (files 7 and 6) contain only Datetime, y_true and y_pred. Neither records individual stopping times, so the mean fraction used and delay costs cannot be reconstructed from these files. The stage names exploratory_sweep and exploratory_refit identify reuse of the same 485 episodes. The archived file names alone do not identify alpha. The original training run was unseeded.
 
 All other scripts refer to the distinct seven-stock analysis in Section 4D. They do not regenerate the historical figures.
 
@@ -36,7 +36,7 @@ The param field is alpha for CALIMERA, Raw and Sweep, a threshold for ECEC and r
 
 See [source projects and implementation differences](ATTRIBUTION.md) for direct links to CALIMERA, the ML-EDM research hub and the ml_edm toolkit.
 
-[References and evidence](REFERENCES.md) follows numbering in the 13-page paper. Renault et al. [3] motivate separating prediction from triggering. Alert [13] and changing cost regimes [15] are discussed in the literature review only. The code evaluates no reinforcement-learning agent. The original ML-EDM distribution is not bundled. It informed the design of the ECEC and TEASER triggers.
+[References and evidence](REFERENCES.md) uses the citation numbers in the revised IJCDS manuscript (1571258411). Renault et al. [3] motivate separating prediction from triggering. Alert [13] and changing cost regimes [15] are discussed in the literature review only. The code evaluates no reinforcement-learning agent. The original ML-EDM distribution is not bundled. It informed the design of the ECEC and TEASER triggers.
 
 Treat [2], [8], [9] and [10] as the primary references for CALIMERA, ECEC, TEASER and ECTS. The common weight W is 0.10 in run.py. The reported difference in Section 4D is Raw minus CALIMERA. intervals.csv stores CALIMERA minus each comparator, so reverse the sign and exchange the endpoints. The raw policy uses the same selected alpha as CALIMERA. Probabilities in Figure 5 are for class 1 on every episode, including those already stopped.
 
