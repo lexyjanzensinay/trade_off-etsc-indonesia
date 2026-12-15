@@ -73,3 +73,17 @@ The historical training run was unseeded and its prediction files omit stopping 
 ## Citation and reuse
 
 Use [CITATION.cff](CITATION.cff) for software attribution. Cite the original methods listed in [REFERENCES.md](REFERENCES.md). No raw market data or paper files are included. The authors have not specified a software license for this distribution. Third-party data and software retain their own terms.
+
+## Final vector figures
+
+These standalone plots match the revised IJCDS LaTeX package. The manuscript and LaTeX sources are excluded.
+
+- [Figure 1 — CALIMERA workflow](output/figures/fig01_calimera_workflow.pdf)
+- [Figure 2 — TLKM split and label distribution](output/figures/fig02_tlkm_data_split.pdf)
+- [Figure 3 — TLKM penalty sweep](output/figures/fig03_tlkm_alpha_sweep.pdf)
+- [Figure 4 — TLKM accuracy and speed](output/figures/fig04_tlkm_accuracy_speed_tradeoff.pdf)
+- [Figure 5 — Reliability diagrams](output/figures/fig05_reliability_diagrams.pdf)
+- [Figure 6 — Decision times](output/figures/fig06_decision_times.pdf)
+- [Figure 7 — Pareto frontiers](output/figures/fig07_pareto_frontiers.pdf)
+
+Run `python plot_tlkm.py` after installing the pinned dependencies to draw Figures 3 and 4 from the archived sweep. The script writes to `runs/figures/` and leaves the released files unchanged. See [Methods](METHODS.md#figure-sources) for Figure 2 and private input requirements. Use `python reproduce.py verify` to check the released PDFs against their SHA-256 hashes.

@@ -4,7 +4,19 @@
 
 Run python original_TLKM/audit.py to check the original ranking and both confusion matrices against the stored outputs in Tables I to III. The original sweep reused the evaluation segment. The audit reproduces its reported classification statistics from archived predictions. File numbers 7 and 6 are matched to penalties by confusion matrix. Both refit archives (files 7 and 6) contain only Datetime, y_true and y_pred. Neither records individual stopping times, so the mean fraction used and delay costs cannot be reconstructed from these files. The stage names exploratory_sweep and exploratory_refit identify reuse of the same 485 episodes. The archived file names alone do not identify alpha. The original training run was unseeded.
 
-All other scripts refer to the distinct seven-stock analysis in Section 4D. They do not regenerate the historical figures.
+## Figure sources
+
+Figure 1 is a static workflow diagram. For Figures 3 and 4, run `python plot_tlkm.py` with Python 3.9 and the pinned packages. The layout was checked with Arial on Windows. Other fonts may affect spacing. The script checks label bounds and overlaps. It reads the 20 archived sweep rows, independently checks the distinct non-dominated coordinates and preserves the published representative when points coincide. The two highlighted penalties rank first and second by original cost proxy. The penalty 0.1274 achieved the same accuracy as 0.0026 with a smaller used fraction. Neither refit archive supplies stopping times.
+
+Figure 2 requires private inputs. Run this from the repository root with the original local files:
+
+```sh
+python plot_tlkm.py --windows data/windows --prices data/TLKM.csv
+```
+
+Supply one train and one test CSV matching `*train_windows*.csv` and `*test_windows*.csv` with Datetime, Label and Close_T0 through Close_T59, plus the TLKM calendar with Date. The historical reconstruction joins overlapping windows and uses the calendar for the leading dates. The final closes are reconstructed as the last training close multiplied by 3720/3780 and a test close of 3620. These conventions apply only to the archived figure. The script checks label direction for 2,118 training and 485 test windows and checks the two 60-bin histograms. Keep private inputs out of version control.
+
+Figures 5–7 correspond to the rolling analysis in Section 4D. The offline rebuild produces PNGs via report.py. The released vector files are preserved separately in output/figures.
 
 ## Seven-stock rolling comparison
 
