@@ -4,6 +4,8 @@
 
 How much of a 60-session window does a classifier need to predict whether the next closing price will decline? This repository compares early decisions on **TLKM, BBCA, ANTM, ASII, ICBP, KLBF and UNTR**. It accompanies the IJCDS study *Accuracy–Earliness Trade-Offs in Calibrated Early Time Series Classifier* by Lexy Janzen Sinay, Adhitya Ronnie Effendie and Gunardi.
 
+The exploratory TLKM.JK sweep (Section 4-B) used sktime 0.40.1. The seven-stock comparison (Section 4-D) used sktime 0.36.0. See the [experimental protocol](METHODS.md#historical-tlkm-audit) for the two environments.
+
 ## Original software and research sources
 
 - [CALIMERA by Jakub Bilski](https://github.com/JakubBilski/CALIMERA) accompanies the [method of Bilski and Jastrzębska](https://doi.org/10.1016/j.ipm.2023.103465). Our rolling experiment implements an adapted stopping policy.

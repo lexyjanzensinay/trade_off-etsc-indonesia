@@ -1,5 +1,7 @@
 # Panduan reproduksi
 
+Eksperimen eksploratif TLKM.JK (Bagian 4-B) menggunakan sktime 0.40.1. Perbandingan tujuh saham (Bagian 4-D) menggunakan sktime 0.36.0. Keduanya menggunakan scikit-learn 1.4.2. Untuk memeriksa hasil arsip dan menjalankan perbandingan tujuh saham, ikuti versi dalam `requirements.txt`.
+
 Buka terminal di folder yang berisi reproduce.py. Untuk membuat lingkungan terpisah di Windows dengan Python 3.9, jalankan perintah berikut dari PowerShell.
 
 ~~~powershell

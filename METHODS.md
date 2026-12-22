@@ -2,6 +2,8 @@
 
 ## Historical TLKM audit
 
+The exploratory TLKM.JK sweep in Section 4-B used sktime 0.40.1 and scikit-learn 1.4.2. Its 485 test targets span 3 January 2024 through 19 January 2026. The rolling comparison in Section 4-D used sktime 0.36.0 and scikit-learn 1.4.2. Keep the versions in `requirements.txt` for the rolling comparison and offline checks.
+
 Run python original_TLKM/audit.py to check the original ranking and both confusion matrices against the stored outputs in Tables I to III. The original sweep reused the evaluation segment. The audit reproduces its reported classification statistics from archived predictions. File numbers 7 and 6 are matched to penalties by confusion matrix. Both refit archives (files 7 and 6) contain only Datetime, y_true and y_pred. Neither records individual stopping times, so the mean fraction used and delay costs cannot be reconstructed from these files. The stage names exploratory_sweep and exploratory_refit identify reuse of the same 485 episodes. The archived file names alone do not identify alpha. The original training run was unseeded.
 
 ## Figure sources
@@ -16,7 +18,7 @@ python plot_tlkm.py --windows data/windows --prices data/TLKM.csv
 
 Supply one train and one test CSV matching `*train_windows*.csv` and `*test_windows*.csv` with Datetime, Label and Close_T0 through Close_T59, plus the TLKM calendar with Date. The historical reconstruction joins overlapping windows and uses the calendar for the leading dates. The final closes are reconstructed as the last training close multiplied by 3720/3780 and a test close of 3620. These conventions apply only to the archived figure. The script checks label direction for 2,118 training and 485 test windows and checks the two 60-bin histograms. Keep private inputs out of version control.
 
-Figures 5–7 correspond to the rolling analysis in Section 4D. The offline rebuild produces PNGs via report.py. The released vector files are preserved separately in output/figures.
+Figures 5–7 correspond to the rolling analysis in Section 4-D. The offline rebuild produces PNGs via report.py. The released vector files are preserved separately in output/figures.
 
 ## Seven-stock rolling comparison
 
@@ -50,11 +52,11 @@ See [source projects and implementation differences](ATTRIBUTION.md) for direct 
 
 [References and evidence](REFERENCES.md) uses the citation numbers in the revised IJCDS manuscript (1571258411). Renault et al. [3] motivate separating prediction from triggering. Alert [13] and changing cost regimes [15] are discussed in the literature review only. The code evaluates no reinforcement-learning agent. The original ML-EDM distribution is not bundled. It informed the design of the ECEC and TEASER triggers.
 
-Treat [2], [8], [9] and [10] as the primary references for CALIMERA, ECEC, TEASER and ECTS. The common weight W is 0.10 in run.py. The reported difference in Section 4D is Raw minus CALIMERA. intervals.csv stores CALIMERA minus each comparator, so reverse the sign and exchange the endpoints. The raw policy uses the same selected alpha as CALIMERA. Probabilities in Figure 5 are for class 1 on every episode, including those already stopped.
+Treat [2], [8], [9] and [10] as the primary references for CALIMERA, ECEC, TEASER and ECTS. The common weight W is 0.10 in run.py. The reported difference in Section 4-D is Raw minus CALIMERA. intervals.csv stores CALIMERA minus each comparator, so reverse the sign and exchange the endpoints. The raw policy uses the same selected alpha as CALIMERA. Probabilities in Figure 5 are for class 1 on every episode, including those already stopped.
 
-Run python verify_article.py to cross-check the quantities quoted in Section 4D and Tables IV, V and VI. Table VI uses the same class-1 probabilities as Figure 5, with ten equal-width bins, the mean squared probability error and sample SD. All 3,507 targets are included at each checkpoint. The original_TLKM audit covers the exploratory portion separately.
+Run python verify_article.py to cross-check the quantities quoted in Section 4-D and Tables IV, V and VI. Table VI uses the same class-1 probabilities as Figure 5, with ten equal-width bins, the mean squared probability error and sample SD. All 3,507 targets are included at each checkpoint. The original_TLKM audit covers the exploratory portion separately.
 
-The implementation was written for this experiment. It does not include third-party ML-EDM source files. The supplied ML-EDM trigger definitions informed the ECEC fusion rule and TEASER input features. The one-class SVM uses a fixed scale rule. ECTS uses pure single-linkage clusters of size at least two, a discrete minimum prediction length and no early singleton decisions. See Section 4D for the adaptations. Comparisons concern these implementations.
+The implementation was written for this experiment. It does not include third-party ML-EDM source files. The supplied ML-EDM trigger definitions informed the ECEC fusion rule and TEASER input features. The one-class SVM uses a fixed scale rule. ECTS uses pure single-linkage clusters of size at least two, a discrete minimum prediction length and no early singleton decisions. See Section 4-D for the adaptations. Comparisons concern these implementations.
 
 - Bilski and Jastrzębska, [CALIMERA](https://doi.org/10.1016/j.ipm.2023.103465).
 - Lv et al., [ECEC](https://doi.org/10.1109/ACCESS.2019.2929644).

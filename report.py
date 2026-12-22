@@ -24,7 +24,9 @@ save(pd.DataFrame({w:1-g.acc+w*g.uf for w in [0,.025,.05,.1,.2,.4]}),'sensitivit
 s=save(d[d.method=='Sweep'].groupby('param')[metrics].mean(),'sweep')
 print(g.round(5),s.round(5))
 f=pd.read_csv(o/'probabilities.csv')
-fig,axes=plt.subplots(2,3,figsize=(10,6),sharex=True,sharey=True,layout='constrained')
+fig,axes=plt.subplots(2,3,figsize=(10.5,6),sharex=True,sharey=True,layout='constrained')
+# Separate adjacent 1.00 and 0.00 labels in Figure 5.
+fig.get_layout_engine().set(wspace=0.12)
 bins=[];stat=[]
 for ax,(t,b) in zip(axes.flat,f.groupby('t')):
     ax.plot([0,1],[0,1],ls=':',color='0.45')
