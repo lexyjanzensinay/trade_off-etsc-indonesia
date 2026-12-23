@@ -50,12 +50,9 @@ python reproduce.py rebuild
 
 ## Repeat model fitting
 
-With permitted access to daily Yahoo Finance quotes, fetch missing inputs or supply a local folder. Choose one route.
+**Data access update.** The downloader described in the paper was part of [the proofreading version](https://github.com/lexyjanzensinay/trade_off-etsc-indonesia/tree/979963e1cec0fe45213672b0d5cf50d8fce830c6). We removed automated retrieval to respect provider access conditions. The preprocessing, models, evaluation protocol and archived results are unchanged.
 
-~~~sh
-python download.py
-python reproduce.py train
-~~~
+Training requires 14 locally supplied Yahoo Finance chart JSON files obtained with permission. See [input specifications](METHODS.md). Missing or mismatched files stop training. No market data are downloaded. Without the original inputs, use verify and rebuild to check archived results.
 
 ~~~sh
 python reproduce.py train --data "/path/to/private/quotes"

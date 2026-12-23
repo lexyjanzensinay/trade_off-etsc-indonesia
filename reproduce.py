@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = ('run.py', 'download.py', 'check.py', 'report.py', 'tables.py',
+SOURCES = ('run.py', 'validate_inputs.py', 'check.py', 'report.py', 'tables.py',
            'verify_article.py', 'inputs.csv')
 FROZEN = ('predictions.csv', 'probabilities.csv', 'splits.csv', 'tuning.csv')
 
@@ -38,7 +38,7 @@ def stage_data(folder, source):
             if not path.is_file():
                 raise SystemExit('Missing input: ' + str(path))
             shutil.copyfile(path, target / path.name)
-    result = subprocess.run([sys.executable, 'download.py'], cwd=folder,
+    result = subprocess.run([sys.executable, 'validate_inputs.py'], cwd=folder,
                             stdout=subprocess.PIPE, text=True, check=True)
     print(result.stdout, flush=True)
     if sum(line.endswith(' MATCH') for line in result.stdout.splitlines()) != len(stocks):

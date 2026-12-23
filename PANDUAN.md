@@ -23,7 +23,7 @@ Setelah pustaka tersedia, kedua pemeriksaan dapat berjalan tanpa internet. Setia
 
 ## Pelatihan ulang
 
-Siapkan 14 berkas JSON lokal dari sumber yang boleh digunakan. Lihat [protokol](METHODS.md). Alternatifnya, gunakan download.py jika akses penyedia tersedia. Jalankan perintah berikut dengan menyesuaikan lokasi folder.
+Siapkan 14 berkas JSON lokal dari sumber yang boleh digunakan. Lihat [protokol](METHODS.md). Program tidak mengunduh data. Pelatihan berhenti jika berkas kurang atau data berbeda dari arsip penelitian. Jalankan perintah berikut dengan menyesuaikan lokasi folder.
 
 ~~~powershell
 .\.venv\Scripts\python.exe reproduce.py train --data "D:\private\quotes"

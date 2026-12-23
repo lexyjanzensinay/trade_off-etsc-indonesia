@@ -66,7 +66,7 @@ The implementation was written for this experiment. It does not include third-pa
 
 ## Data provenance
 
-The downloader retrieves two daily chart responses per stock from Yahoo Finance and preserves existing files. The original download used the periods [1420070400,1767225600) and [1767225600,1796083200) in Unix seconds. On load, the second segment starts on 20 January 2026. The provider can change historical records or restrict requests. Inspect the MATCH or CHANGED message for each stock before comparing new results. The downloader was checked with stored files. The original network retrieval used PowerShell Invoke-WebRequest against the same endpoints.
+The study used two daily Yahoo Finance chart responses per stock. This release accepts local files only. The original download used the periods [1420070400,1767225600) and [1767225600,1796083200) in Unix seconds. On load, the second segment starts on 20 January 2026. The provider can change historical records or restrict requests. The original retrieval used PowerShell Invoke-WebRequest. The local validator checks row counts and SHA-256 digests before fitting.
 
 To use an existing private snapshot, supply its directory with --data. Each symbol requires a file such as TLKM.json and a second file TLKM_26.json. The seven hashes in inputs.csv refer to cleaned frames serialized with LF line endings and 12 significant digits. Market data and network access are unnecessary for offline verification. New downloads may differ from the study data.
 
