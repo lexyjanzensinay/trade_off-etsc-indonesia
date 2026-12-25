@@ -50,9 +50,9 @@ python reproduce.py rebuild
 
 ## Repeat model fitting
 
-**Data access update.** The downloader described in the paper was part of [the proofreading version](https://github.com/lexyjanzensinay/trade_off-etsc-indonesia/tree/979963e1cec0fe45213672b0d5cf50d8fce830c6). We removed automated retrieval to respect provider access conditions. The preprocessing, models, evaluation protocol and archived results are unchanged.
+**Data access for the rolling study.** The paper describes the Yahoo Finance downloader included in the [version used during proofreading](https://github.com/lexyjanzensinay/trade_off-etsc-indonesia/tree/979963e1cec0fe45213672b0d5cf50d8fce830c6). To respect the provider's access conditions, we replaced automatic downloads with [local input validation](validate_inputs.py). This change affects only how the training data are supplied. The preprocessing, models, evaluation protocol and archived results remain unchanged.
 
-Training requires 14 locally supplied Yahoo Finance chart JSON files obtained with permission. See [input specifications](METHODS.md). Missing or mismatched files stop training. No market data are downloaded. Without the original inputs, use verify and rebuild to check archived results.
+To check the archived results without market data, follow [Reproduce offline](#reproduce-offline). To fit the models again, use `--data` to point to a folder containing 14 Yahoo Finance chart JSON files obtained with permission, two per stock (for example, `TLKM.json` and `TLKM_26.json`). See the [input specifications](METHODS.md). Training stops if required files are missing or the processed data fail the checks below.
 
 ~~~sh
 python reproduce.py train --data "/path/to/private/quotes"
@@ -68,6 +68,10 @@ The training runner checks all seven input hashes before fitting. If a provider 
 | Rolling comparison | [Run](run.py) · [Report](report.py) · [Tables](tables.py) | Tables IV–VI and Figures 5–7. Separate chronological calibration, trigger fitting, validation and test blocks. |
 
 The historical training run was unseeded and its prediction files omit stopping times. The rolling comparison uses adaptations of CALIMERA, ECEC, TEASER and ECTS. See [implementation details](METHODS.md) for the differences, metrics and file descriptions.
+
+## Funding
+
+This research was funded by the Indonesia Endowment Fund for Education (LPDP), Ministry of Finance of the Republic of Indonesia.
 
 ## Citation and reuse
 
